@@ -3,188 +3,151 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="짐만 들고 오시면 되는 풀옵션 단기임대 숙소. 비대면 셀프 입실, 장기 체류 가능." />
-  <meta name="theme-color" content="#38694f" />
-  <title>하루머물다 스테이 | 풀옵션 단기임대 · 한 달 살기</title>
+  <meta name="description" content="밝고 쾌적한 풀옵션 단기임대. 비대면 입실, 장기 체류 상담, 생활 편의시설 완비." />
+  <meta name="theme-color" content="#ffffff" />
+  <title>하루머물다 스테이 | 풀옵션 단기임대</title>
+  <link rel="preload" as="image" href="./images/hero.webp" imagesrcset="./images/hero.webp" />
   <link rel="stylesheet" href="./style.css" />
   <script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <script defer src="./content.js"></script>
   <script defer src="./app.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#home" class="brand" aria-label="홈으로 이동">
+      <a class="brand" href="#home" aria-label="홈으로 이동">
         <strong id="brand-name">하루머물다 스테이</strong>
         <span id="brand-tagline">단기임대 · 한 달 살기 전문 숙소</span>
       </a>
-
-      <nav class="desktop-nav" id="desktop-nav" aria-label="주요 메뉴"></nav>
-
-      <button class="menu-button" id="menu-button" type="button" aria-label="메뉴 열기" aria-expanded="false">
-        <i data-lucide="menu"></i>
+      <nav id="desktop-nav" class="desktop-nav" aria-label="주요 메뉴"></nav>
+      <button id="menu-button" class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="메뉴 열기">
+        <i data-lucide="menu" aria-hidden="true"></i>
       </button>
     </div>
-    <nav class="mobile-nav" id="mobile-nav" aria-label="모바일 메뉴" hidden></nav>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="모바일 메뉴" hidden></nav>
   </header>
 
-  <main>
-    <section id="home" class="hero-section section-tint">
+  <main id="main">
+    <section id="home" class="hero-section">
       <div class="container hero-grid">
-        <div>
-          <p class="eyebrow" id="hero-eyebrow"></p>
+        <div class="hero-copy">
+          <p id="hero-eyebrow" class="eyebrow"></p>
           <h1 id="hero-title"></h1>
-          <p class="hero-description" id="hero-description"></p>
-          <ul class="badge-list" id="hero-badges"></ul>
-
+          <p id="hero-description" class="hero-description"></p>
+          <ul id="hero-badges" class="badge-list"></ul>
           <div class="hero-actions">
-            <a id="hero-phone" class="button button-primary" href="#">
-              <i data-lucide="phone"></i><span>전화 문의</span>
-            </a>
-            <a id="hero-kakao" class="button button-outline" href="#" target="_blank" rel="noreferrer noopener">
-              <i data-lucide="message-circle"></i><span>카카오톡 문의</span>
-            </a>
+            <a id="hero-phone" class="button button-primary" href="#"><i data-lucide="phone"></i>전화 문의</a>
+            <a id="hero-kakao" class="button button-secondary" href="#" target="_blank" rel="noreferrer noopener"><i data-lucide="message-circle"></i>카카오톡 문의</a>
           </div>
-          <p class="small muted" id="contact-hours"></p>
+          <p id="contact-hours" class="small muted"></p>
         </div>
-
-        <img id="hero-image" class="hero-image" src="./images/hero.svg" alt="단기임대 숙소 대표 사진" />
+        <figure class="hero-visual">
+          <img id="hero-image" src="./images/hero.webp" alt="밝고 아늑한 단기임대 숙소 전경" width="1448" height="1086" fetchpriority="high" decoding="async" />
+          <figcaption id="hero-caption"></figcaption>
+        </figure>
       </div>
-
-      <div class="container">
-        <ul class="highlight-grid" id="highlights"></ul>
-      </div>
+      <div class="container"><ul id="highlights" class="highlight-grid"></ul></div>
     </section>
 
     <section id="about" class="section">
       <div class="container">
         <div class="section-heading">
+          <p class="section-kicker">STAY</p>
           <h2 id="about-title"></h2>
           <p id="about-description"></p>
         </div>
-
         <div class="about-grid">
-          <img id="about-image" class="section-image" src="./images/room1.svg" alt="침실 사진" loading="lazy" />
-          <ul class="use-case-list" id="use-cases"></ul>
+          <figure class="image-frame"><img id="about-image" src="./images/bedroom.webp" alt="정돈된 침실" loading="lazy" width="1448" height="1086" /></figure>
+          <ul id="use-cases" class="use-case-list"></ul>
         </div>
-
-        <p class="notice-box">1~2인 이용을 권장합니다. 3인 이상 이용은 문의 시 별도로 안내드립니다.</p>
+        <p id="about-note" class="notice-box"></p>
       </div>
     </section>
 
-    <section id="gallery" class="section section-tint">
+    <section id="gallery" class="section section-soft">
       <div class="container">
-        <div class="section-heading">
-          <h2>공간 사진</h2>
-          <p>실제 이용하시는 공간의 모습입니다. 사진은 주기적으로 업데이트됩니다.</p>
+        <div class="section-heading section-heading-row">
+          <div><p class="section-kicker">SPACE</p><h2 id="gallery-title"></h2><p id="gallery-description"></p></div>
+          <p class="gallery-hint"><i data-lucide="maximize-2"></i>사진을 누르면 크게 볼 수 있습니다</p>
         </div>
-        <img id="gallery-main" class="gallery-main" src="./images/room2.svg" alt="거실 겸 생활 공간 전경" />
-        <ul class="gallery-grid" id="gallery-list"></ul>
+        <button id="gallery-main-button" class="gallery-main-button" type="button" aria-label="대표 사진 크게 보기">
+          <img id="gallery-main" class="gallery-main" src="./images/hero.webp" alt="숙소 대표 공간" loading="lazy" width="1448" height="1086" />
+        </button>
+        <ul id="gallery-list" class="gallery-grid"></ul>
       </div>
     </section>
 
     <section id="amenities" class="section">
       <div class="container">
-        <div class="section-heading">
-          <h2>편의시설</h2>
-          <p>짐 없이 오셔도 바로 생활할 수 있도록 준비되어 있습니다.</p>
-        </div>
-        <ul class="amenity-grid" id="amenities-list"></ul>
+        <div class="section-heading"><p class="section-kicker">AMENITIES</p><h2 id="amenities-title"></h2><p id="amenities-description"></p></div>
+        <ul id="amenities-list" class="amenity-grid"></ul>
       </div>
     </section>
 
-    <section id="rules" class="section section-tint">
+    <section id="rules" class="section section-soft">
       <div class="container">
-        <div class="section-heading">
-          <h2>이용 안내</h2>
-          <p>아래 내용은 예시 문구입니다. 실제 운영 조건에 맞게 수정해 사용하세요.</p>
-        </div>
-        <dl class="rule-grid" id="rules-list"></dl>
+        <div class="section-heading"><p class="section-kicker">GUIDE</p><h2 id="rules-title"></h2><p id="rules-description"></p></div>
+        <dl id="rules-list" class="rule-grid"></dl>
       </div>
     </section>
 
     <section id="location" class="section">
       <div class="container">
-        <div class="section-heading">
-          <h2>위치 안내</h2>
-        </div>
-
+        <div class="section-heading"><p class="section-kicker">LOCATION</p><h2>위치 안내</h2><p id="location-summary"></p></div>
         <div class="location-grid">
-          <article class="panel">
-            <h3><i data-lucide="map-pin"></i>주소</h3>
-            <p class="address" id="location-address"></p>
-            <p class="muted" id="location-note"></p>
+          <article class="panel location-address-card">
+            <span class="panel-icon"><i data-lucide="map-pin"></i></span>
+            <h3>주소</h3>
+            <p id="location-address" class="address"></p>
+            <p id="location-note" class="muted"></p>
             <div class="map-actions">
-              <a id="naver-map" class="button button-primary" href="#" target="_blank" rel="noreferrer noopener">
-                네이버지도 <i data-lucide="external-link"></i>
-              </a>
-              <a id="kakao-map" class="button button-outline" href="#" target="_blank" rel="noreferrer noopener">
-                카카오맵 <i data-lucide="external-link"></i>
-              </a>
+              <a id="naver-map" class="button button-primary" href="#" target="_blank" rel="noreferrer noopener">네이버지도<i data-lucide="external-link"></i></a>
+              <a id="kakao-map" class="button button-secondary" href="#" target="_blank" rel="noreferrer noopener">카카오맵<i data-lucide="external-link"></i></a>
             </div>
           </article>
-
           <div class="stack">
-            <article class="panel">
-              <h3><i data-lucide="train"></i>교통 정보</h3>
-              <ul class="dot-list" id="transport-list"></ul>
-            </article>
-
-            <article class="panel">
-              <h3><i data-lucide="store"></i>주변 편의시설</h3>
-              <ul class="dot-list nearby-list" id="nearby-list"></ul>
-            </article>
+            <article class="panel"><span class="panel-icon"><i data-lucide="train"></i></span><h3>교통 정보</h3><ul id="transport-list" class="dot-list"></ul></article>
+            <article class="panel"><span class="panel-icon"><i data-lucide="store"></i></span><h3>주변 편의시설</h3><ul id="nearby-list" class="dot-list nearby-list"></ul></article>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="faq" class="section section-tint">
-      <div class="container">
-        <div class="section-heading"><h2>자주 묻는 질문</h2></div>
-        <div class="faq-list" id="faq-list"></div>
+    <section id="faq" class="section section-soft">
+      <div class="container narrow-container">
+        <div class="section-heading"><p class="section-kicker">FAQ</p><h2>자주 묻는 질문</h2><p id="faq-description"></p></div>
+        <div id="faq-list" class="faq-list"></div>
       </div>
     </section>
 
-    <section id="contact" class="section">
+    <section id="contact" class="section contact-section">
       <div class="container">
-        <div class="section-heading">
-          <h2>문의하기</h2>
-          <p>이용 가능 날짜, 요금, 연장 등 궁금한 점은 편하게 문의해 주세요.</p>
+        <div class="contact-shell">
+          <div class="section-heading"><p class="section-kicker section-kicker-light">CONTACT</p><h2>머무는 기간을 알려주세요</h2><p id="contact-description"></p></div>
+          <ul id="contact-list" class="contact-grid"></ul>
         </div>
-        <ul class="contact-grid" id="contact-list"></ul>
-        <p class="contact-notice">
-          연락처와 상담 시간은 <code>content.js</code>의 <strong>contact</strong> 항목에서 수정합니다.
-        </p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-grid">
-      <div>
-        <p class="footer-brand" id="footer-brand"></p>
-        <p class="muted" id="footer-tagline"></p>
-        <p class="footer-contact">
-          전화 <a id="footer-phone" href="#"></a><br />
-          이메일 <a id="footer-email" href="#"></a>
-        </p>
-      </div>
-      <nav aria-label="하단 메뉴"><ul class="footer-nav" id="footer-nav"></ul></nav>
+      <div><p id="footer-brand" class="footer-brand"></p><p id="footer-tagline" class="muted"></p><p class="footer-contact">전화 <a id="footer-phone" href="#"></a><br />이메일 <a id="footer-email" href="#"></a></p></div>
+      <nav aria-label="하단 메뉴"><ul id="footer-nav" class="footer-nav"></ul></nav>
     </div>
-    <div class="container footer-bottom">
-      <p id="footer-notice"></p>
-      <p id="footer-copyright"></p>
-    </div>
+    <div class="container footer-bottom"><p id="footer-notice"></p><p id="footer-copyright"></p></div>
   </footer>
 
-  <div class="mobile-contact-bar">
-    <a id="mobile-phone" class="button button-primary" href="#">
-      <i data-lucide="phone"></i>전화 문의
-    </a>
-    <a id="mobile-kakao" class="button button-outline" href="#" target="_blank" rel="noreferrer noopener">
-      <i data-lucide="message-circle"></i>카톡 문의
-    </a>
+  <div class="mobile-contact-bar" aria-label="빠른 문의">
+    <a id="mobile-phone" class="button button-primary" href="#"><i data-lucide="phone"></i>전화 문의</a>
+    <a id="mobile-kakao" class="button button-secondary" href="#" target="_blank" rel="noreferrer noopener"><i data-lucide="message-circle"></i>카톡 문의</a>
   </div>
+
+  <dialog id="photo-lightbox" class="lightbox" aria-label="사진 크게 보기">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="닫기"><i data-lucide="x"></i></button>
+    <figure><img id="lightbox-image" src="" alt="" /><figcaption id="lightbox-caption"></figcaption></figure>
+  </dialog>
 </body>
 </html>

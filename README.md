@@ -1,49 +1,33 @@
-# simple-short-stay 정적 홈페이지
+# 단기임대 홈페이지 완성본
 
-공개된 `https://simple-short-stay.lovable.app` 화면을 기준으로 만든
-HTML/CSS/JavaScript 버전입니다.
+이 폴더를 그대로 GitHub Pages, Netlify, Cloudflare Pages, 일반 웹호스팅에 올리면 실행됩니다.
 
-## 실행
-
-`index.html`을 브라우저에서 열면 됩니다.
-
-일부 브라우저는 로컬 파일에서 외부 아이콘 스크립트를 막을 수 있습니다.
-그 경우 GitHub Pages에 올리거나 간단한 로컬 서버를 사용하세요.
-
-```bash
-python -m http.server 8000
-```
-
-브라우저에서 `http://localhost:8000` 접속.
+## 도메인 교체
+코드에서 도메인을 직접 적지 않았습니다. 모든 파일과 사진 경로가 `./` 상대경로라서 도메인만 연결하면 바로 실행됩니다.
 
 ## 가장 먼저 수정할 파일
-
 `content.js`
 
-이 파일에서 다음을 바꿉니다.
-
 - 숙소명
-- 소개 문구
 - 전화번호
 - 카카오톡 링크
 - 이메일
-- 주소와 지도 링크
-- 편의시설
+- 주소
 - 이용 안내
 - FAQ
-- 이미지 경로
 
 ## 사진 교체
+`images` 폴더의 아래 파일을 같은 이름으로 덮어쓰면 됩니다.
 
-`images` 폴더에 실제 사진을 넣은 뒤 `content.js`의 이미지 경로를 바꿉니다.
+- hero.webp
+- bedroom.webp
+- kitchen.webp
+- bathroom.webp
+- workspace.webp
+- entrance.webp
 
-예시:
+권장 크기: 가로 1400px 전후, WebP, 파일당 150KB 이하.
+현재 이미지는 모두 WebP로 압축되어 있어 전체 이미지 용량이 약 500KB 수준입니다.
 
-```javascript
-image: "./images/my-room.jpg"
-```
-
-## 무료 공개
-
-GitHub 저장소에 모든 파일을 올린 뒤 GitHub Pages를 켜면 무료로 공개할 수 있습니다.
-결제, 회원가입, 데이터베이스는 포함하지 않았습니다.
+## 중요
+현재 사진은 연출 이미지입니다. 실제 숙소와 구조가 다르면 소비자 오인을 피하기 위해 실제 숙소 사진으로 교체하고, 그 전까지는 홈페이지 문구의 안내를 유지하세요.
