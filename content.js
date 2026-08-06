@@ -1,244 +1,105 @@
 /**
- * ============================================================
- * 홈페이지 내용 설정 파일
- * ============================================================
- *
- * 이 파일만 수정하면 숙소명, 가격, 후기, 주소, 링크가 바뀝니다.
- *
- * 중요:
- * 현재 연결된 삼삼엠투 숙소는 천안 봉명동 숙소입니다.
- * 잠실 숙소는 실제 등록이 끝난 뒤 jamsilRooms에 링크를 추가하세요.
- * ============================================================
+ * 홈페이지 문구와 링크는 이 파일에서 수정합니다.
+ * 후기 내용은 표시하지 않고 삼삼엠투 페이지로 연결합니다.
  */
-
 window.SITE = {
   seo: {
-    title: "아늑한 STAY COLLECTION | 천안 단기임대 및 잠실 준비 숙소",
-    description:
-      "천안 봉명동 단기임대 숙소의 가격, 구조, 편의시설, 주차, 후기, 환불 규정을 확인하고 삼삼엠투에서 계약을 진행하세요.",
-
-    /*
-     * 개인 도메인을 연결한 뒤 실제 주소로 교체하세요.
-     * 예: "https://cozystay.kr/"
-     */
     siteUrl: "https://taehoon0045-hue.github.io/simple-short-stay/"
   },
 
   brand: {
-    name: "아늑한 STAY COLLECTION",
-    subtitle: "현재 천안 운영 · 잠실 롯데월드타워 인근 준비"
+    name: "JAMSIL STAY COLLECTION",
+    subtitle: "롯데월드타워 인근 오피스텔 단기임대"
+  },
+
+  contact: {
+    phone: "01094670681",
+    displayPhone: "010-9467-0681",
+    smsMessage: "잠실 단기임대 문의드립니다. 희망 입실일 / 이용 기간 / 인원 / 필요한 조건을 남깁니다."
   },
 
   platform: {
+    // 실제 잠실 숙소 삼삼엠투 링크가 생기면 이 주소를 교체하세요.
     roomUrl: "https://web.33m2.co.kr/guest/room/103148",
-    note:
-      "홈페이지에서 숙소 정보를 먼저 확인하고, 실제 일정·가격·계약·결제는 삼삼엠투에서 진행합니다.",
-    nonAffiliation:
-      "본 사이트는 삼삼엠투 공식 사이트가 아닌 개별 임대 운영자의 숙소 안내 페이지입니다."
+    note: "홈페이지는 잠실 숙소 안내와 문의용입니다. 후기·날짜·최종 가격·계약 조건은 삼삼엠투에서 확인합니다.",
+    nonAffiliation: "본 사이트는 삼삼엠투 공식 사이트가 아닌 개별 단기임대 운영자의 안내 페이지입니다."
   },
 
   nav: [
-    { label: "숙소 정보", id: "details" },
-    { label: "시설·주차", id: "facilities" },
-    { label: "위치", id: "location" },
-    { label: "후기·임대인", id: "reviews" },
-    { label: "환불 규정", id: "refund" },
-    { label: "잠실 준비", id: "jamsil" }
+    { label: "잠실 위치", id: "location" },
+    { label: "숙소", id: "rooms" },
+    { label: "이용 목적", id: "uses" },
+    { label: "기본 시설", id: "facilities" },
+    { label: "문의", id: "contact" }
   ],
 
   hero: {
-    eyebrow: "CHEONAN CURRENT · JAMSIL COMING",
-    title: "단기 체류에 필요한 정보를, 계약 전에 충분히",
-    description:
-      "현재 운영 중인 천안 봉명동 숙소의 가격·구조·편의시설·주차·후기·환불 규정을 홈페이지에서 먼저 확인하세요. 잠실 롯데월드타워 인근 오피스텔은 별도로 준비 중입니다.",
+    eyebrow: "JAMSIL · LOTTE WORLD TOWER AREA",
+    title: "잠실에서 필요한 기간만, 편안하게",
+    description: "출장, 이사 공백, 병원 일정, 여행과 한 달 살기를 위한 잠실 인근 오피스텔 단기임대입니다. 여러 숙소를 순차적으로 운영하며 실제 조건은 삼삼엠투에서 확인합니다.",
     image: "./images/hero.webp",
-    imageAlt: "밝고 단정한 단기임대 숙소 콘셉트 연출 이미지",
-    caption:
-      "공간 콘셉트 연출 이미지 · 실제 숙소 사진 18장은 삼삼엠투 상세 페이지에서 확인"
+    imageAlt: "잠실 단기임대 오피스텔의 밝고 단정한 실내 콘셉트 이미지",
+    caption: "공간 콘셉트 연출 이미지 · 실제 숙소 사진과 조건은 삼삼엠투에서 확인"
   },
 
-  heroChips: [
-    "최소 1주",
-    "주 178,000원",
-    "30㎡",
-    "무료 주차",
-    "평점 4.9"
-  ],
+  heroChips: ["잠실 인근", "롯데월드타워 생활권", "오피스텔 단기임대", "주·월 단위 이용", "전화·문자 문의"],
 
   trust: [
-    { value: "4.9", label: "숙소 후기 평점" },
-    { value: "159", label: "임대인 받은 후기" },
-    { value: "2년", label: "임대 경력" },
-    { value: "완료", label: "본인 인증" }
+    { value: "잠실", label: "주요 운영 지역" },
+    { value: "다실", label: "여러 오피스텔 순차 운영" },
+    { value: "풀옵션", label: "생활형 숙소 중심" },
+    { value: "삼삼엠투", label: "후기·계약 조건 확인" }
   ],
-
-  listing: {
-    title: "통근 · 순천향 실습 · 출장 특가",
-    address: "충청남도 천안시 동남구 쌍용대로 98 · 4층",
-    minimumStay: "1주",
-    weeklyTotal: "178,000원",
-    priceBreakdown: [
-      { label: "임대료", value: "139,000원" },
-      { label: "관리비", value: "39,000원" }
-    ],
-
-    facts: [
-      { label: "방", value: "1개" },
-      { label: "화장실", value: "1개" },
-      { label: "주방", value: "1개" },
-      { label: "거실", value: "0개" },
-      { label: "건물 유형", value: "오피스텔" },
-      { label: "전용 면적", value: "9평 · 30㎡" },
-      { label: "층수", value: "4층" },
-      { label: "엘리베이터", value: "없음" }
-    ]
-  },
-
-  intro: {
-    lead: "믿을 수 있는 인기 호스트의 햇살 가득한 단기임대 공간입니다.",
-    points: [
-      "천안 순천향대학교병원 도보 통근·실습·간병 수요에 적합",
-      "봉명역 약 5분 생활권으로 천안 전지역 이동이 편리",
-      "에어컨, 세탁기, 냉장고, 전자레인지, 에어프라이어 등 생활 가전 구성",
-      "개인 물품만 가져와 생활할 수 있도록 풀옵션으로 안내",
-      "1인 기준이지만 넓은 분리형 원룸으로 2~3인 이용 가능하다고 소개",
-      "모던한 분위기로 다시 방문하고 싶은 공간을 지향"
-    ],
-    closing: "모던함을 담아 다시 재방문하고 싶은 곳을 목표로 운영합니다.",
-
-    cautions: [
-      "건물이 오래되었다는 이용 후기 의견이 있습니다.",
-      "여름철 외부 환경과 벌레 관련 이용 후기 의견이 있습니다.",
-      "에어컨 소음이 있었다는 이용 후기 의견이 있습니다.",
-      "4층이지만 엘리베이터가 없어 계단 이용이 필요합니다.",
-      "2~3인 이용 가능 여부와 추가 비용은 삼삼엠투에서 최종 확인해야 합니다."
-    ]
-  },
-
-  facilities: [
-    { title: "냉방·난방", description: "에어컨 및 기본 냉난방 환경" },
-    { title: "세탁", description: "세탁기 구비" },
-    { title: "주방", description: "냉장고·전자레인지·에어프라이어·주방" },
-    { title: "공간", description: "9평(30㎡) 분리형 원룸" },
-    { title: "생활", description: "개인 생활물품만 준비하는 풀옵션 안내" },
-    { title: "인원", description: "1인 기준 · 2~3인 가능 여부 확인 필요" }
-  ],
-
-  parking: {
-    title: "무료 주차 · 선착순",
-    description:
-      "삼삼엠투 화면에는 무료 주차가 선착순으로 표시되어 있으며, 주변 갓길 흰색선 소형차 주차 가능 안내가 있습니다. 실제 가능 여부는 입실 전에 확인하세요."
-  },
 
   location: {
-    road: "충청남도 천안시 동남구 쌍용대로 98 4층",
-    lot: "충청남도 천안시 동남구 봉명동 211-7 4층",
+    title: "롯데월드타워를 중심으로 누리는 잠실 생활",
+    description: "쇼핑, 식사, 산책, 병원 일정과 업무 이동을 한 생활권에서 해결하기 좋은 지역입니다.",
+    area: "서울 송파구 잠실·석촌호수·롯데월드타워 인근",
+    note: "여러 오피스텔을 운영할 예정이므로 각 숙소의 정확한 건물과 거리는 다릅니다. 상세 위치는 삼삼엠투 숙소별 페이지에서 확인합니다.",
     maps: {
-      naver:
-        "https://map.naver.com/p/search/충청남도%20천안시%20동남구%20쌍용대로%2098",
-      kakao:
-        "https://map.kakao.com/?q=충청남도%20천안시%20동남구%20쌍용대로%2098"
+      naver: "https://map.naver.com/p/search/잠실%20롯데월드타워",
+      kakao: "https://map.kakao.com/?q=잠실%20롯데월드타워"
     },
     benefits: [
-      {
-        title: "순천향대학교병원",
-        description: "실습·간병·통근 목적의 단기 체류 수요에 적합"
-      },
-      {
-        title: "봉명역 생활권",
-        description: "숙소 소개에는 봉명역 약 5분으로 안내"
-      },
-      {
-        title: "천안 전지역 이동",
-        description: "대중교통과 주요 생활권 접근성을 장점으로 소개"
-      },
-      {
-        title: "생활 편의",
-        description: "주변 편의시설이 다양하다는 후기 태그 3회"
-      }
+      { title: "롯데월드타워·롯데월드몰", description: "쇼핑·식사·문화시설을 가까이 이용" },
+      { title: "잠실역 2·8호선", description: "송파·강남권 업무 이동에 유리" },
+      { title: "석촌호수", description: "산책과 휴식을 누리기 좋은 환경" },
+      { title: "생활 편의", description: "마트·편의점·카페·병원·약국 이용이 편리" }
     ]
   },
 
-  reviews: {
-    rating: "4.9",
-    count: "숙소 후기 7개",
-    tags: [
-      { label: "깨끗한 내부", count: 6 },
-      { label: "대중교통 이용 편리", count: 4 },
-      { label: "멋진 인테리어", count: 4 },
-      { label: "좋은 가성비", count: 3 },
-      { label: "주변 편의시설 다양", count: 3 },
-      { label: "멋진 동네 분위기", count: 3 }
-    ],
-    notes: [
-      "깨끗한 내부가 가장 많이 언급되었습니다.",
-      "대중교통 편의와 인테리어에 대한 긍정 평가가 있습니다.",
-      "오래된 건물, 여름철 환경, 에어컨 소음 관련 의견도 있으므로 전체 후기를 확인하는 편이 좋습니다."
+  rooms: {
+    title: "잠실 인근 숙소를 순차적으로 준비합니다",
+    description: "준비가 끝난 숙소만 삼삼엠투 상세 링크를 활성화합니다. 위치·구조·가능 일정은 숙소마다 다를 수 있습니다.",
+    items: [
+      { name: "Jamsil Tower Stay A", area: "롯데월드타워·잠실역 생활권", description: "출장과 장기 체류를 위한 1~2인 오피스텔", status: "준비 중" },
+      { name: "Jamsil Lake Stay B", area: "석촌호수·송리단길 생활권", description: "생활 편의와 산책 환경을 함께 고려한 숙소", status: "준비 중" },
+      { name: "Jamsil Business Stay C", area: "송파·강남 업무 이동 생활권", description: "업무 이동과 재택근무를 고려한 오피스텔", status: "준비 중" }
     ]
   },
 
-  host: {
-    avatar: "아",
-    badge: "우수 임대인 · 본인 인증 완료",
-    name: "아늑한",
-    intro: "내 집처럼 아늑하고 편안한 쉼을 제공한다는 방향으로 운영합니다.",
-    stats: [
-      { label: "평점", value: "4.9점" },
-      { label: "받은 후기", value: "159개" },
-      { label: "임대 경력", value: "2년" }
-    ]
-  },
-
-  refunds: [
-    {
-      timing: "입주일 15일 이전 취소",
-      result: "임대료와 계약수수료의 20%"
-    },
-    {
-      timing: "입주일 8일 이전 취소",
-      result: "임대료와 계약수수료의 50%"
-    },
-    {
-      timing: "입주일 1일 이전 취소",
-      result: "임대료와 계약수수료의 70%"
-    },
-    {
-      timing: "입주일 당일 이후 취소",
-      result: "취소 불가"
-    }
+  uses: [
+    { title: "출장·프로젝트", description: "호텔보다 생활하기 편한 주·월 단위 공간" },
+    { title: "이사·인테리어 공백", description: "새집 입주 전 필요한 기간만 이용" },
+    { title: "병원·보호자 일정", description: "송파·강남권 병원 일정에 맞춘 단기 체류" },
+    { title: "여행·한 달 살기", description: "잠실 생활권을 누리는 실거주형 숙소" }
   ],
 
-  refundNotes: [
-    "계약 당일 취소 시 환급 규정과 관계없이 임대료와 계약수수료 합계의 10%가 위약금으로 부과된다는 안내가 있습니다.",
-    "무료 취소 기간에 해당하는 경우 전액 환불된다고 안내되어 있습니다.",
-    "계약 취소 시 관리비·청소비·보증금은 전액 환불된다고 안내되어 있습니다.",
-    "환불 규정은 임대인의 설정과 삼삼엠투 최신 화면을 기준으로 다시 확인해야 합니다."
+  facilities: [
+    { title: "침대·침구", description: "숙소별 제공 구성 확인" },
+    { title: "무선 인터넷", description: "업무와 생활을 위한 와이파이" },
+    { title: "냉장고", description: "식품 보관을 위한 기본 가전" },
+    { title: "세탁기", description: "장기 체류에 필요한 세탁 환경" },
+    { title: "전자레인지", description: "간단한 조리가 가능한 주방 구성" },
+    { title: "냉난방", description: "계절에 맞는 냉방·난방 환경" },
+    { title: "주방·식기", description: "실제 제공 항목은 숙소별 확인" },
+    { title: "업무 공간", description: "책상·의자 제공 여부 숙소별 확인" }
   ],
 
-  jamsilRooms: [
-    {
-      name: "Jamsil Tower Stay A",
-      area: "롯데월드타워·잠실역 생활권",
-      status: "준비 중",
-      description: "출장과 장기 체류를 위한 1~2인 오피스텔"
-    },
-    {
-      name: "Jamsil Lake Stay B",
-      area: "석촌호수·송리단길 생활권",
-      status: "준비 중",
-      description: "산책과 생활 편의를 함께 누리는 단기 체류 공간"
-    },
-    {
-      name: "Jamsil Business Stay C",
-      area: "송파·강남 업무 이동 생활권",
-      status: "준비 중",
-      description: "업무 이동과 재택근무를 고려한 오피스텔"
-    }
-  ],
+  messageGuide: ["희망 입실 날짜", "예상 이용 기간", "이용 인원", "주차 필요 여부", "반드시 필요한 시설이나 위치 조건"],
 
   footer: {
-    dataNote:
-      "숙소 정보는 사용자가 제공한 삼삼엠투 화면을 기준으로 정리했습니다. 가격·후기·가능 일정·환불 규정은 변경될 수 있으므로 삼삼엠투의 최신 정보를 기준으로 확인하세요.",
-    copyright: `© ${new Date().getFullYear()} 아늑한 STAY COLLECTION. All rights reserved.`
+    locationNote: "정확한 건물, 실제 사진, 시설, 가격과 이용 가능 일정은 숙소별 삼삼엠투 상세 페이지의 최신 정보를 기준으로 확인하세요.",
+    copyright: `© ${new Date().getFullYear()} JAMSIL STAY COLLECTION. All rights reserved.`
   }
 };

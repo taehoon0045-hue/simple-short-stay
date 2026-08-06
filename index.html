@@ -1,390 +1,161 @@
 <!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#ffffff" />
-  <meta
-    name="description"
-    content="천안 봉명동 단기임대 숙소의 가격, 구조, 편의시설, 주차, 후기, 환불 규정을 확인하고 삼삼엠투에서 계약을 진행하세요."
-  />
-
-  <title>아늑한 STAY COLLECTION | 단기임대 안내</title>
-
-  <!-- 첫 화면 이미지만 우선 불러옵니다. -->
-  <link rel="preload" href="./images/hero.webp" as="image" type="image/webp" />
-
-  <link rel="stylesheet" href="./style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="잠실 롯데월드타워 인근 오피스텔 단기임대 안내. 숙소를 비교하고 문의한 뒤 삼삼엠투에서 실제 일정과 계약 조건을 확인하세요.">
+  <title>JAMSIL STAY COLLECTION | 잠실 단기임대</title>
+  <link rel="preload" href="./images/hero.webp" as="image" type="image/webp">
+  <link rel="stylesheet" href="./style.css">
   <script defer src="./content.js"></script>
   <script defer src="./app.js"></script>
 </head>
-
 <body>
-  <a class="skip-link" href="#main">본문 바로가기</a>
+  <a class="skip" href="#main">본문 바로가기</a>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#home" aria-label="홈으로 이동">
-        <strong id="brand-name"></strong>
-        <span id="brand-subtitle"></span>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#home">
+        <strong id="brandName"></strong>
+        <span id="brandSubtitle"></span>
       </a>
-
-      <nav id="desktop-nav" class="desktop-nav" aria-label="주요 메뉴"></nav>
-
-      <button
-        id="menu-button"
-        class="menu-button"
-        type="button"
-        aria-label="메뉴 열기"
-        aria-expanded="false"
-        aria-controls="mobile-nav"
-      >
-        <span></span>
-        <span></span>
-      </button>
+      <nav id="desktopNav" class="desktop-nav" aria-label="주요 메뉴"></nav>
+      <button id="menuButton" class="menu-button" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="메뉴 열기"><span></span><span></span></button>
     </div>
-
-    <nav id="mobile-nav" class="mobile-nav" aria-label="모바일 메뉴" hidden></nav>
+    <nav id="mobileNav" class="mobile-nav" hidden></nav>
   </header>
 
   <main id="main">
-    <!-- ==================== 첫 화면 ==================== -->
-    <section id="home" class="hero-section">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p id="hero-eyebrow" class="eyebrow"></p>
-          <h1 id="hero-title"></h1>
-          <p id="hero-description" class="hero-description"></p>
-
-          <div id="hero-chips" class="chip-row"></div>
-
+    <section id="home" class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p id="heroEyebrow" class="eyebrow"></p>
+          <h1 id="heroTitle"></h1>
+          <p id="heroDescription" class="hero-description"></p>
+          <div id="heroChips" class="chips"></div>
           <div class="hero-actions">
-            <a
-              id="hero-platform"
-              class="button button-primary"
-              href="#"
-              target="_blank"
-              rel="noreferrer noopener"
-            >
-              삼삼엠투에서 이용 가능 날짜 확인
-              <span aria-hidden="true">↗</span>
-            </a>
-
-            <a class="button button-secondary" href="#details">
-              숙소 정보 먼저 보기
-            </a>
+            <a id="heroPlatform" class="button primary" target="_blank" rel="noreferrer noopener">삼삼엠투에서 숙소 확인 ↗</a>
+            <a id="heroCall" class="button secondary">전화 문의</a>
           </div>
-
-          <p id="platform-note" class="platform-note"></p>
+          <p id="platformNote" class="micro"></p>
         </div>
 
-        <!--
-          object-fit: contain을 사용해 사진을 자르지 않습니다.
-          현재 사진은 공간 콘셉트 연출 이미지이며 실제 숙소 사진은 삼삼엠투에서 확인합니다.
-        -->
         <figure class="hero-photo">
-          <img
-            id="hero-image"
-            src="./images/hero.webp"
-            alt="단기임대 숙소 콘셉트 연출 이미지"
-            width="1280"
-            height="960"
-            fetchpriority="high"
-            decoding="async"
-          />
-          <figcaption id="hero-caption"></figcaption>
+          <img id="heroImage" src="./images/hero.webp" alt="잠실 단기임대 오피스텔 콘셉트 이미지" width="1280" height="960" fetchpriority="high">
+          <figcaption id="heroCaption"></figcaption>
         </figure>
       </div>
-
-      <div id="trust-strip" class="container trust-strip"></div>
+      <div id="trustStrip" class="wrap trust-strip"></div>
     </section>
 
-    <!-- ==================== 가격과 핵심 정보 ==================== -->
-    <section id="details" class="section">
-      <div class="container">
+    <section id="location" class="section soft">
+      <div class="wrap">
         <div class="section-heading">
-          <p class="section-kicker">CURRENT LISTING</p>
-          <h2 id="listing-title"></h2>
-          <p id="listing-address"></p>
+          <p class="kicker">JAMSIL LOCATION</p>
+          <h2 id="locationTitle"></h2>
+          <p id="locationDescription"></p>
         </div>
-
-        <div class="listing-layout">
-          <article class="price-card">
-            <p class="price-label">최소 계약 기간</p>
-            <strong id="minimum-stay" class="minimum-stay"></strong>
-
-            <div class="weekly-price">
-              <strong id="weekly-total"></strong>
-              <span>/ 1주</span>
+        <div class="location-grid">
+          <article class="card location-main">
+            <span class="small">AREA</span>
+            <h3 id="locationArea"></h3>
+            <p id="locationNote"></p>
+            <div class="two-buttons">
+              <a id="naverMap" class="button primary" target="_blank" rel="noreferrer noopener">네이버지도 ↗</a>
+              <a id="kakaoMap" class="button secondary" target="_blank" rel="noreferrer noopener">카카오맵 ↗</a>
             </div>
-
-            <dl id="price-breakdown" class="price-breakdown"></dl>
-
-            <a
-              id="price-button"
-              class="button button-primary full-button"
-              href="#"
-              target="_blank"
-              rel="noreferrer noopener"
-            >
-              삼삼엠투에서 계약 조건 확인
-              <span aria-hidden="true">↗</span>
-            </a>
-
-            <p class="data-date">사용자 제공 삼삼엠투 화면 기준 · 2026년 8월 6일</p>
           </article>
-
-          <div id="room-facts" class="room-facts"></div>
+          <div id="locationBenefits" class="benefit-grid"></div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 숙소 소개 ==================== -->
-    <section id="intro" class="section section-soft">
-      <div class="container">
+    <section id="rooms" class="section">
+      <div class="wrap">
         <div class="section-heading">
-          <p class="section-kicker">ROOM INTRODUCTION</p>
-          <h2>숙소 설명을 홈페이지에서 먼저 확인하세요</h2>
-          <p>삼삼엠투 숙소 설명에 표시된 내용을 읽기 쉽게 정리했습니다.</p>
+          <p class="kicker">STAY COLLECTION</p>
+          <h2 id="roomsTitle"></h2>
+          <p id="roomsDescription"></p>
         </div>
-
-        <div class="intro-layout">
-          <article class="intro-card">
-            <p id="intro-lead" class="intro-lead"></p>
-            <ul id="intro-points" class="check-list"></ul>
-            <p id="intro-closing" class="intro-closing"></p>
-          </article>
-
-          <article class="caution-card">
-            <span class="small-label">체크할 점</span>
-            <h3>예약 전 반드시 확인하세요</h3>
-            <ul id="caution-points" class="plain-list"></ul>
-          </article>
-        </div>
+        <div id="roomsGrid" class="room-grid"></div>
       </div>
     </section>
 
-    <!-- ==================== 시설과 주차 ==================== -->
+    <section id="uses" class="section soft">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="kicker">FOR YOUR STAY</p>
+          <h2>필요한 기간만 편안하게 머물 수 있도록</h2>
+          <p>체류 목적에 맞는 잠실 인근 숙소를 비교하고 삼삼엠투에서 최신 조건을 확인합니다.</p>
+        </div>
+        <div id="usesGrid" class="four-grid"></div>
+      </div>
+    </section>
+
     <section id="facilities" class="section">
-      <div class="container">
+      <div class="wrap">
         <div class="section-heading">
-          <p class="section-kicker">FACILITIES</p>
-          <h2>생활에 필요한 조건을 한눈에</h2>
-          <p>구조, 면적, 가전, 주차와 건물 조건을 따로 찾지 않아도 됩니다.</p>
+          <p class="kicker">FACILITIES</p>
+          <h2>생활에 필요한 기본 구성을 확인하세요</h2>
+          <p>실제 제공 시설은 숙소마다 다를 수 있으며 삼삼엠투 상세 페이지의 최신 정보를 기준으로 합니다.</p>
         </div>
-
-        <div id="facility-grid" class="facility-grid"></div>
-
-        <article class="parking-card">
-          <div>
-            <p class="small-label">PARKING</p>
-            <h3 id="parking-title"></h3>
-            <p id="parking-description"></p>
-          </div>
-
-          <div class="parking-warning">
-            <strong>엘리베이터 없음</strong>
-            <span>숙소가 4층이므로 계단 이용이 필요한 점을 예약 전에 확인하세요.</span>
-          </div>
-        </article>
+        <div id="facilitiesGrid" class="facility-grid"></div>
       </div>
     </section>
 
-    <!-- ==================== 위치 ==================== -->
-    <section id="location" class="section section-soft">
-      <div class="container">
+    <section id="contact" class="section soft">
+      <div class="wrap">
         <div class="section-heading">
-          <p class="section-kicker">LOCATION</p>
-          <h2>천안 봉명동, 통근과 실습에 맞춘 위치</h2>
-          <p>제공된 삼삼엠투 화면의 도로명·지번 주소와 생활권 설명을 반영했습니다.</p>
+          <p class="kicker">CONTACT</p>
+          <h2>숙소 선택이 어렵다면 먼저 문의하세요</h2>
+          <p>희망 입실일, 이용 기간, 인원과 필요한 조건을 남겨주시면 확인하기 쉽습니다.</p>
         </div>
-
-        <div class="location-layout">
-          <article class="address-card">
-            <div class="address-row">
-              <span>도로명</span>
-              <strong id="road-address"></strong>
-            </div>
-
-            <div class="address-row">
-              <span>지번</span>
-              <strong id="lot-address"></strong>
-            </div>
-
-            <div class="map-actions">
-              <a
-                id="naver-map"
-                class="button button-primary"
-                href="#"
-                target="_blank"
-                rel="noreferrer noopener"
-              >
-                네이버지도에서 보기
-                <span aria-hidden="true">↗</span>
-              </a>
-
-              <a
-                id="kakao-map"
-                class="button button-secondary"
-                href="#"
-                target="_blank"
-                rel="noreferrer noopener"
-              >
-                카카오맵에서 보기
-                <span aria-hidden="true">↗</span>
-              </a>
+        <div class="contact-grid">
+          <article class="card contact-card">
+            <span class="small">전화번호</span>
+            <a id="phoneDisplay" class="phone"></a>
+            <p>통화가 어렵다면 문자로 날짜와 조건을 남겨주세요.</p>
+            <div class="two-buttons">
+              <a id="callButton" class="button primary">전화하기</a>
+              <a id="smsButton" class="button secondary">문자 보내기</a>
             </div>
           </article>
-
-          <div id="location-benefits" class="location-benefits"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 후기와 임대인 ==================== -->
-    <section id="reviews" class="section">
-      <div class="container">
-        <div class="section-heading">
-          <p class="section-kicker">REVIEWS & HOST</p>
-          <h2>평점만 보여주지 않고, 후기도 함께 정리했습니다</h2>
-          <p>장점과 주의 의견을 같이 보여줘 예약 전 판단을 돕습니다.</p>
-        </div>
-
-        <div class="review-layout">
-          <article class="rating-card">
-            <div class="rating-number">
-              <span class="star" aria-hidden="true">★</span>
-              <strong id="room-rating"></strong>
-            </div>
-
-            <p id="review-count"></p>
-            <div id="review-tags" class="review-tags"></div>
-
-            <a
-              id="review-button"
-              class="button button-secondary full-button"
-              href="#"
-              target="_blank"
-              rel="noreferrer noopener"
-            >
-              삼삼엠투에서 후기 전체 보기
-              <span aria-hidden="true">↗</span>
-            </a>
-          </article>
-
-          <article class="review-note-card">
-            <p class="small-label">후기에서 확인할 내용</p>
-            <ul id="review-notes" class="plain-list"></ul>
+          <article class="card">
+            <span class="small">문의할 때 적으면 좋은 내용</span>
+            <ul id="messageGuide" class="plain-list"></ul>
           </article>
         </div>
-
-        <article class="host-card">
-          <div id="host-avatar" class="host-avatar"></div>
-
-          <div class="host-copy">
-            <span id="host-badge" class="host-badge"></span>
-            <h3 id="host-name"></h3>
-            <p id="host-intro"></p>
-          </div>
-
-          <div id="host-stats" class="host-stats"></div>
-        </article>
       </div>
     </section>
 
-    <!-- ==================== 환불 규정 ==================== -->
-    <section id="refund" class="section section-soft">
-      <div class="container">
-        <div class="section-heading">
-          <p class="section-kicker">CANCELLATION</p>
-          <h2>환불 규정도 홈페이지에서 먼저 확인하세요</h2>
-          <p>최종 적용 규정은 삼삼엠투 상세 페이지의 최신 내용을 기준으로 합니다.</p>
+    <section id="platform" class="section platform-section">
+      <div class="wrap platform-card">
+        <div>
+          <p class="kicker light">CHECK ON 33M2</p>
+          <h2>후기와 최종 조건은 삼삼엠투에서 확인하세요</h2>
+          <p>후기 내용은 홈페이지에 표시하지 않습니다. 실제 사진, 이용 가능 날짜, 가격, 후기, 계약과 환불 조건은 삼삼엠투 최신 화면을 기준으로 확인하세요.</p>
         </div>
-
-        <div id="refund-grid" class="refund-grid"></div>
-
-        <article class="refund-note">
-          <h3>환불 관련 안내</h3>
-          <ul id="refund-notes" class="plain-list"></ul>
-        </article>
-      </div>
-    </section>
-
-    <!-- ==================== 잠실 운영 예정 ==================== -->
-    <section id="jamsil" class="section">
-      <div class="container">
-        <div class="section-heading">
-          <p class="section-kicker">COMING TO JAMSIL</p>
-          <h2>잠실 롯데월드타워 인근 숙소는 별도로 준비 중입니다</h2>
-          <p>
-            현재 삼삼엠투 링크는 천안 숙소입니다. 잠실 오피스텔은 실제 등록이 끝난 뒤
-            숙소별 링크와 정확한 조건을 추가합니다.
-          </p>
-        </div>
-
-        <div id="jamsil-grid" class="jamsil-grid"></div>
-      </div>
-    </section>
-
-    <!-- ==================== 최종 CTA ==================== -->
-    <section id="cta" class="section cta-section">
-      <div class="container">
-        <div class="cta-shell">
-          <div>
-            <p class="section-kicker section-kicker-light">BOOK ON 33M2</p>
-            <h2>이용 가능 날짜와 최종 조건은 삼삼엠투에서 확인하세요</h2>
-            <p>
-              이 홈페이지는 숙소 정보를 쉽게 비교하기 위한 안내 페이지입니다.
-              실제 계약과 결제는 삼삼엠투의 최신 정보를 기준으로 진행합니다.
-            </p>
-          </div>
-
-          <a
-            id="cta-button"
-            class="button button-white"
-            href="#"
-            target="_blank"
-            rel="noreferrer noopener"
-          >
-            삼삼엠투 숙소 페이지 열기
-            <span aria-hidden="true">↗</span>
-          </a>
-        </div>
+        <a id="platformButton" class="button white" target="_blank" rel="noreferrer noopener">삼삼엠투 숙소 페이지 열기 ↗</a>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div>
-        <p id="footer-brand" class="footer-brand"></p>
-        <p id="footer-subtitle" class="footer-subtitle"></p>
-      </div>
-
-      <nav aria-label="하단 메뉴">
-        <ul id="footer-nav" class="footer-nav"></ul>
-      </nav>
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div><strong id="footerBrand"></strong><p id="footerSubtitle"></p></div>
+      <nav><ul id="footerNav"></ul></nav>
     </div>
-
-    <div class="container footer-bottom">
-      <p id="footer-platform-note"></p>
-      <p id="footer-data-note"></p>
-      <p id="footer-copyright"></p>
+    <div class="wrap footer-bottom">
+      <p id="footerPlatform"></p>
+      <p id="footerLocation"></p>
+      <p id="footerCopyright"></p>
     </div>
   </footer>
 
-  <!-- 모바일 고정 이동 버튼 -->
-  <div class="mobile-action-bar">
-    <a
-      id="mobile-platform"
-      class="button button-primary"
-      href="#"
-      target="_blank"
-      rel="noreferrer noopener"
-    >
-      삼삼엠투에서 날짜·가격 확인
-      <span aria-hidden="true">↗</span>
-    </a>
+  <div class="mobile-bar">
+    <a id="mobileCall" class="mobile-call">전화</a>
+    <a id="mobilePlatform" class="mobile-platform" target="_blank" rel="noreferrer noopener">삼삼엠투 보기</a>
   </div>
 </body>
 </html>
