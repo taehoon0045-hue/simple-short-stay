@@ -3,24 +3,20 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="잠실 롯데월드타워 인근 풀옵션 오피스텔 단기임대 안내. 숙소별 상세 조건은 삼삼엠투에서 확인하세요." />
   <meta name="theme-color" content="#ffffff" />
+  <meta name="description" content="잠실 롯데월드타워 인근 오피스텔 단기임대 컬렉션. 숙소 소개를 확인하고 삼삼엠투에서 일정·가격·계약 조건을 확인하세요." />
 
   <!--
-    검색창과 SNS 공유에 표시되는 기본 제목입니다.
-    실제 제목·설명·대표 URL은 content.js의 seo 항목이 적용됩니다.
+    도메인을 연결한 뒤 content.js의 seo.siteUrl 한 줄만 바꾸면 됩니다.
+    나머지 CSS·JS·이미지 경로는 모두 상대경로라 그대로 작동합니다.
   -->
-  <title>잠실 스테이 | 롯데월드타워 인근 단기임대</title>
+  <title>JAMSIL STAY COLLECTION | 잠실 단기임대</title>
 
-  <!-- 대표 이미지만 우선 로딩해 첫 화면 속도를 높입니다. -->
-  <link rel="preload" as="image" href="./images/hero.webp" type="image/webp" />
+  <!-- 첫 화면 이미지만 미리 불러와 체감 속도를 높입니다. -->
+  <link rel="preload" href="./images/hero.webp" as="image" type="image/webp" />
 
   <link rel="stylesheet" href="./style.css" />
-
-  <!-- 아이콘은 외부 CDN 1개만 사용합니다. -->
   <script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
-
-  <!-- content.js를 먼저 읽은 뒤 app.js가 화면을 만듭니다. -->
   <script defer src="./content.js"></script>
   <script defer src="./app.js"></script>
 </head>
@@ -32,8 +28,8 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#home" aria-label="홈으로 이동">
-        <strong id="brand-name">잠실 스테이</strong>
-        <span id="brand-tagline">롯데월드타워 인근 오피스텔 단기임대</span>
+        <strong id="brand-name">JAMSIL STAY COLLECTION</strong>
+        <span id="brand-tagline">롯데월드타워 인근 단기임대 포트폴리오</span>
       </a>
 
       <nav id="desktop-nav" class="desktop-nav" aria-label="주요 메뉴"></nav>
@@ -42,9 +38,9 @@
         id="menu-button"
         class="menu-button"
         type="button"
+        aria-label="메뉴 열기"
         aria-expanded="false"
         aria-controls="mobile-nav"
-        aria-label="메뉴 열기"
       >
         <i data-lucide="menu" aria-hidden="true"></i>
       </button>
@@ -62,24 +58,21 @@
           <h1 id="hero-title"></h1>
           <p id="hero-description" class="hero-description"></p>
 
-          <ul id="hero-badges" class="badge-list"></ul>
-
           <div class="hero-actions">
-            <!-- 삼삼엠투 전체 숙소 페이지 또는 대표 숙소 링크 -->
             <a
-              id="hero-33m2"
+              id="hero-platform"
               class="button button-primary"
               href="#"
               target="_blank"
               rel="noreferrer noopener"
             >
-              <i data-lucide="external-link" aria-hidden="true"></i>
-              삼삼엠투에서 숙소 보기
+              <span>삼삼엠투에서 현재 숙소 보기</span>
+              <i data-lucide="arrow-up-right" aria-hidden="true"></i>
             </a>
 
-            <a id="hero-rooms" class="button button-secondary" href="#rooms">
+            <a class="button button-secondary" href="#collection">
+              <span>숙소 컬렉션 보기</span>
               <i data-lucide="building-2" aria-hidden="true"></i>
-              숙소 비교하기
             </a>
           </div>
 
@@ -87,17 +80,17 @@
         </div>
 
         <!--
-          object-fit: contain을 사용해 사진이 절대 잘리지 않습니다.
-          좌우 또는 위아래에 흰 여백이 생길 수 있지만 원본 전체가 표시됩니다.
+          사진을 자르지 않기 위해 object-fit: contain을 사용합니다.
+          원본이 세로형·가로형이어도 사진 전체가 보입니다.
         -->
-        <figure class="hero-visual photo-frame">
+        <figure class="hero-visual photo-shell">
           <img
             id="hero-image"
-            class="hero-image photo-contain"
+            class="photo-contain"
             src="./images/hero.webp"
-            alt="잠실 단기임대 숙소"
-            width="1448"
-            height="1086"
+            alt="밝고 단정한 단기임대 오피스텔 공간"
+            width="1440"
+            height="1080"
             fetchpriority="high"
             decoding="async"
           />
@@ -105,54 +98,156 @@
         </figure>
       </div>
 
-      <div class="container">
-        <ul id="highlights" class="highlight-grid"></ul>
-      </div>
+      <!-- 삼삼엠투 화면의 실제 운영 신뢰 지표 -->
+      <div class="container trust-bar" id="trust-bar"></div>
     </section>
 
-    <!-- ==================== 숙소 목록 ==================== -->
-    <section id="rooms" class="section section-soft">
+    <!-- ==================== 현재 공개 숙소 ==================== -->
+    <section id="featured" class="section">
       <div class="container">
         <div class="section-heading section-heading-row">
           <div>
-            <p class="section-kicker">ROOMS</p>
-            <h2 id="rooms-title"></h2>
-            <p id="rooms-description"></p>
+            <p class="section-kicker">FEATURED LISTING</p>
+            <h2 id="featured-title"></h2>
+            <p id="featured-description"></p>
           </div>
 
           <a
-            id="all-33m2"
+            id="featured-platform-link"
             class="text-link"
             href="#"
             target="_blank"
             rel="noreferrer noopener"
           >
-            전체 숙소 보기
+            삼삼엠투 상세 페이지
             <i data-lucide="arrow-up-right" aria-hidden="true"></i>
           </a>
         </div>
 
-        <!-- content.js의 rooms 배열로 자동 생성됩니다. -->
-        <div id="rooms-grid" class="rooms-grid"></div>
+        <article class="featured-card">
+          <div class="featured-photo photo-shell">
+            <img
+              id="featured-image"
+              class="photo-contain"
+              src="./images/bedroom.webp"
+              alt="정돈된 침실 공간"
+              width="1440"
+              height="1080"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="image-label">공간 연출 이미지</span>
+          </div>
+
+          <div class="featured-content">
+            <div class="featured-top">
+              <span id="featured-status" class="status-pill"></span>
+              <span class="rating-inline">
+                <i data-lucide="star" aria-hidden="true"></i>
+                <strong id="featured-rating"></strong>
+              </span>
+            </div>
+
+            <h3 id="featured-name"></h3>
+            <p id="featured-summary" class="featured-summary"></p>
+
+            <ul id="featured-tags" class="tag-list"></ul>
+
+            <div id="featured-facts" class="fact-grid"></div>
+
+            <a
+              id="featured-button"
+              class="button button-primary featured-button"
+              href="#"
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              삼삼엠투에서 일정·가격 확인
+              <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+            </a>
+
+            <p class="fine-print">
+              실제 위치·사진·시설·가격·환불 조건은 삼삼엠투 상세 페이지의 최신 정보를 기준으로 확인하세요.
+            </p>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- ==================== 입지 장점 ==================== -->
-    <section id="location" class="section">
+    <!-- ==================== 운영 신뢰 ==================== -->
+    <section id="proof" class="section section-soft">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-kicker">TRUST</p>
+          <h2>숫자로 확인하는 운영 신뢰</h2>
+          <p>제공해 주신 삼삼엠투 화면에 표시된 평점·후기·운영 경력을 정돈해 보여줍니다.</p>
+        </div>
+
+        <div id="proof-grid" class="proof-grid"></div>
+
+        <div class="review-summary">
+          <div>
+            <p class="review-label">이용 후기에서 자주 언급된 점</p>
+            <div id="review-tags" class="review-tags"></div>
+          </div>
+
+          <a
+            id="review-link"
+            class="button button-secondary"
+            href="#"
+            target="_blank"
+            rel="noreferrer noopener"
+          >
+            삼삼엠투에서 후기 전체 보기
+            <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="transparency-box">
+          <i data-lucide="info" aria-hidden="true"></i>
+          <div>
+            <strong>후기는 좋은 내용만 골라 숨기지 않습니다.</strong>
+            <p id="review-caution"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 여러 숙소 컬렉션 ==================== -->
+    <section id="collection" class="section">
+      <div class="container">
+        <div class="section-heading section-heading-row">
+          <div>
+            <p class="section-kicker">JAMSIL COLLECTION</p>
+            <h2 id="collection-title"></h2>
+            <p id="collection-description"></p>
+          </div>
+
+          <span class="collection-note">
+            운영 준비가 끝난 숙소만 삼삼엠투 링크가 활성화됩니다.
+          </span>
+        </div>
+
+        <div id="collection-grid" class="collection-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 잠실 입지 ==================== -->
+    <section id="location" class="section section-soft">
       <div class="container">
         <div class="section-heading">
           <p class="section-kicker">JAMSIL LOCATION</p>
           <h2 id="location-title"></h2>
-          <p id="location-summary"></p>
+          <p id="location-description"></p>
         </div>
 
-        <div class="location-grid">
-          <article class="panel location-main">
-            <span class="panel-icon">
+        <div class="location-layout">
+          <article class="location-card">
+            <span class="location-icon">
               <i data-lucide="map-pin" aria-hidden="true"></i>
             </span>
             <h3 id="location-area"></h3>
-            <p id="location-note" class="muted"></p>
+            <p id="location-note"></p>
 
             <div class="map-actions">
               <a
@@ -163,7 +258,7 @@
                 rel="noreferrer noopener"
               >
                 네이버지도
-                <i data-lucide="external-link" aria-hidden="true"></i>
+                <i data-lucide="arrow-up-right" aria-hidden="true"></i>
               </a>
 
               <a
@@ -174,128 +269,97 @@
                 rel="noreferrer noopener"
               >
                 카카오맵
-                <i data-lucide="external-link" aria-hidden="true"></i>
+                <i data-lucide="arrow-up-right" aria-hidden="true"></i>
               </a>
             </div>
           </article>
 
-          <div class="stack">
-            <article class="panel">
-              <span class="panel-icon">
-                <i data-lucide="train" aria-hidden="true"></i>
-              </span>
-              <h3>교통·업무 이동</h3>
-              <ul id="transport-list" class="dot-list"></ul>
-            </article>
-
-            <article class="panel">
-              <span class="panel-icon">
-                <i data-lucide="shopping-bag" aria-hidden="true"></i>
-              </span>
-              <h3>잠실 생활권</h3>
-              <ul id="nearby-list" class="dot-list nearby-list"></ul>
-            </article>
-          </div>
+          <div class="location-benefits" id="location-benefits"></div>
         </div>
       </div>
     </section>
 
     <!-- ==================== 사진 갤러리 ==================== -->
-    <section id="gallery" class="section section-soft">
+    <section id="gallery" class="section">
       <div class="container">
         <div class="section-heading section-heading-row">
           <div>
-            <p class="section-kicker">SPACE</p>
-            <h2 id="gallery-title"></h2>
-            <p id="gallery-description"></p>
+            <p class="section-kicker">SPACE MOOD</p>
+            <h2>머무는 장면을 먼저 확인하세요</h2>
+            <p>모든 사진은 원본 비율로 표시하며, 눌러서 크게 볼 수 있습니다.</p>
           </div>
 
-          <p class="gallery-hint">
+          <p class="gallery-guide">
             <i data-lucide="maximize-2" aria-hidden="true"></i>
-            누르면 원본 비율로 크게 표시
+            사진 전체 표시
           </p>
         </div>
 
-        <button
-          id="gallery-main-button"
-          class="gallery-main-button photo-frame"
-          type="button"
-          aria-label="대표 사진 크게 보기"
-        >
-          <img
-            id="gallery-main"
-            class="gallery-main photo-contain"
-            src="./images/hero.webp"
-            alt="숙소 대표 공간"
-            loading="lazy"
-            width="1448"
-            height="1086"
-          />
-        </button>
-
-        <ul id="gallery-list" class="gallery-grid"></ul>
+        <div id="gallery-grid" class="gallery-grid"></div>
 
         <p id="gallery-disclaimer" class="disclaimer-box"></p>
       </div>
     </section>
 
-    <!-- ==================== 이용 방법 ==================== -->
-    <section id="process" class="section">
+    <!-- ==================== 플랫폼 이동 흐름 ==================== -->
+    <section id="process" class="section section-soft">
       <div class="container">
         <div class="section-heading">
-          <p class="section-kicker">HOW TO BOOK</p>
-          <h2 id="process-title"></h2>
-          <p id="process-description"></p>
+          <p class="section-kicker">HOW IT WORKS</p>
+          <h2>홈페이지에서는 비교하고, 삼삼엠투에서 확인합니다</h2>
+          <p>홈페이지는 숙소 선택을 돕고, 일정·가격·계약 조건은 삼삼엠투에서 확인하는 구조입니다.</p>
         </div>
 
-        <ol id="process-list" class="process-grid"></ol>
+        <ol id="process-grid" class="process-grid"></ol>
       </div>
     </section>
 
-    <!-- ==================== 편의시설 ==================== -->
-    <section id="amenities" class="section section-soft">
+    <!-- ==================== 임대인 소개 ==================== -->
+    <section id="host" class="section">
       <div class="container">
-        <div class="section-heading">
-          <p class="section-kicker">AMENITIES</p>
-          <h2 id="amenities-title"></h2>
-          <p id="amenities-description"></p>
-        </div>
+        <div class="host-card">
+          <div class="host-avatar" id="host-avatar">아</div>
 
-        <ul id="amenities-list" class="amenity-grid"></ul>
+          <div class="host-copy">
+            <p class="section-kicker">HOST</p>
+            <h2 id="host-name"></h2>
+            <p id="host-intro"></p>
+
+            <div id="host-facts" class="host-facts"></div>
+          </div>
+
+          <a
+            id="host-button"
+            class="button button-primary"
+            href="#"
+            target="_blank"
+            rel="noreferrer noopener"
+          >
+            삼삼엠투에서 임대인 정보 보기
+            <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+          </a>
+        </div>
       </div>
     </section>
 
-    <!-- ==================== 자주 묻는 질문 ==================== -->
-    <section id="faq" class="section">
-      <div class="container narrow-container">
-        <div class="section-heading">
-          <p class="section-kicker">FAQ</p>
-          <h2>자주 묻는 질문</h2>
-          <p id="faq-description"></p>
-        </div>
-
-        <div id="faq-list" class="faq-list"></div>
-      </div>
-    </section>
-
-    <!-- ==================== 최종 삼삼엠투 유도 ==================== -->
-    <section id="contact" class="section cta-section">
+    <!-- ==================== 최종 CTA ==================== -->
+    <section id="cta" class="section cta-section">
       <div class="container">
         <div class="cta-shell">
           <div>
-            <p class="section-kicker section-kicker-light">33M2</p>
+            <p class="section-kicker section-kicker-light">BOOK ON 33M2</p>
             <h2 id="cta-title"></h2>
             <p id="cta-description"></p>
           </div>
 
           <a
-            id="cta-33m2"
+            id="cta-button"
             class="button button-white"
             href="#"
             target="_blank"
             rel="noreferrer noopener"
           >
-            삼삼엠투에서 일정·가격 확인
+            현재 숙소 확인하기
             <i data-lucide="arrow-up-right" aria-hidden="true"></i>
           </a>
         </div>
@@ -308,7 +372,7 @@
     <div class="container footer-grid">
       <div>
         <p id="footer-brand" class="footer-brand"></p>
-        <p id="footer-tagline" class="muted"></p>
+        <p id="footer-tagline" class="footer-tagline"></p>
       </div>
 
       <nav aria-label="하단 메뉴">
@@ -317,34 +381,29 @@
     </div>
 
     <div class="container footer-bottom">
-      <p id="footer-notice"></p>
-      <p id="footer-affiliation"></p>
+      <p id="footer-platform-note"></p>
+      <p id="footer-data-note"></p>
       <p id="footer-copyright"></p>
     </div>
   </footer>
 
-  <!-- 모바일에서 항상 보이는 삼삼엠투 이동 버튼 -->
+  <!-- 휴대폰에서 항상 보이는 삼삼엠투 이동 버튼 -->
   <div class="mobile-action-bar">
     <a
-      id="mobile-33m2"
+      id="mobile-platform"
       class="button button-primary"
       href="#"
       target="_blank"
       rel="noreferrer noopener"
     >
-      <i data-lucide="external-link" aria-hidden="true"></i>
-      삼삼엠투에서 보기
+      삼삼엠투에서 현재 숙소 보기
+      <i data-lucide="arrow-up-right" aria-hidden="true"></i>
     </a>
   </div>
 
   <!-- 사진 확대창 -->
-  <dialog id="photo-lightbox" class="lightbox" aria-label="사진 크게 보기">
-    <button
-      id="lightbox-close"
-      class="lightbox-close"
-      type="button"
-      aria-label="닫기"
-    >
+  <dialog id="lightbox" class="lightbox" aria-label="사진 크게 보기">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="닫기">
       <i data-lucide="x" aria-hidden="true"></i>
     </button>
 
