@@ -4,464 +4,195 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#ffffff" />
-  <meta
-    name="description"
-    content="잠실역·롯데월드타워·석촌호수 생활권 오피스텔 단기임대 안내. 숙소를 비교하고 전화 또는 문자로 문의한 뒤 삼삼엠투에서 최종 조건을 확인하세요."
-  />
-
-  <title>JAMSIL STAY | 잠실 오피스텔 단기임대</title>
-
-  <!--
-    대표 이미지만 먼저 불러와 첫 화면을 빠르게 표시합니다.
-    다른 이미지는 화면 가까이에 왔을 때 지연 로딩됩니다.
-  -->
-  <link
-    rel="preload"
-    href="./assets/images/hero.webp"
-    as="image"
-    type="image/webp"
-  />
-
+  <meta name="description" content="롯데월드타워 인근 오피스텔 단기임대 안내. 숙소 소개를 확인하고 전화·문자로 문의한 뒤 삼삼엠투에서 실제 조건을 확인하세요." />
+  <title>LOTTE TOWER STAY | 롯데월드타워 인근 단기임대</title>
+  <link rel="preload" href="./assets/images/hero.webp" as="image" type="image/webp" />
   <link rel="stylesheet" href="./assets/css/style.css" />
   <script defer src="./assets/js/content.js"></script>
   <script defer src="./assets/js/app.js"></script>
 </head>
-
 <body>
   <a class="skip-link" href="#main">본문 바로가기</a>
 
-  <!-- ==================== 상단 메뉴 ==================== -->
   <header class="site-header">
     <div class="container header-row">
-      <a class="brand" href="#home" aria-label="JAMSIL STAY 홈">
-        <strong id="brand-name">JAMSIL STAY</strong>
-        <span id="brand-subtitle">잠실 오피스텔 단기임대</span>
+      <a class="brand" href="#home" aria-label="홈으로 이동">
+        <strong id="brand-name"></strong>
+        <span id="brand-subtitle"></span>
       </a>
-
       <nav id="desktop-nav" class="desktop-nav" aria-label="주요 메뉴"></nav>
-
-      <button
-        id="menu-toggle"
-        class="menu-toggle"
-        type="button"
-        aria-expanded="false"
-        aria-controls="mobile-nav"
-        aria-label="메뉴 열기"
-      >
-        <span></span>
-        <span></span>
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobile-nav">
+        <span></span><span></span>
       </button>
     </div>
-
     <nav id="mobile-nav" class="mobile-nav" aria-label="모바일 메뉴" hidden></nav>
   </header>
 
   <main id="main">
-    <!-- ==================== 첫 화면 ==================== -->
-    <section id="home" class="hero section-pad">
+    <section id="home" class="section hero">
       <div class="container hero-grid">
         <div class="hero-copy reveal">
           <p id="hero-eyebrow" class="eyebrow"></p>
           <h1 id="hero-title"></h1>
           <p id="hero-description" class="hero-description"></p>
-
           <div id="hero-tags" class="tag-row"></div>
-
           <div class="hero-actions">
-            <a id="hero-inquiry" class="button button-primary" href="#inquiry">
-              조건 맞는 숙소 문의
-              <span aria-hidden="true">↓</span>
-            </a>
-
-            <a
-              id="hero-platform"
-              class="button button-secondary"
-              href="#"
-              target="_blank"
-              rel="noreferrer noopener"
-            >
-              삼삼엠투에서 확인
-              <span aria-hidden="true">↗</span>
-            </a>
+            <a class="button button-primary" href="#inquiry">숙소 문의하기 <span aria-hidden="true">↓</span></a>
+            <a id="hero-platform" class="button button-secondary" href="#" target="_blank" rel="noreferrer noopener">삼삼엠투에서 확인 <span aria-hidden="true">↗</span></a>
           </div>
-
           <p id="platform-note" class="fine-note"></p>
         </div>
 
-        <!--
-          사진을 자르지 않기 위해 object-fit: contain을 사용합니다.
-          실제 숙소 사진으로 교체할 때도 원본 전체가 표시됩니다.
-        -->
         <figure class="hero-media reveal">
-          <img
-            id="hero-image"
-            src="./assets/images/hero.webp"
-            alt="잠실 단기임대 오피스텔 콘셉트 이미지"
-            width="1280"
-            height="960"
-            fetchpriority="high"
-            decoding="async"
-          />
+          <img id="hero-image" src="./assets/images/hero.webp" alt="롯데월드타워 인근 단기임대 오피스텔 콘셉트 이미지" width="1280" height="960" fetchpriority="high" decoding="async" />
           <figcaption id="hero-caption"></figcaption>
         </figure>
       </div>
-
       <div id="hero-stats" class="container stat-strip reveal"></div>
     </section>
 
-    <!-- ==================== 생활권 선택 ==================== -->
-    <section id="area" class="section section-soft">
+    <section id="location" class="section section-soft">
       <div class="container">
         <div class="section-heading reveal">
-          <p class="section-label">JAMSIL AREA</p>
-          <h2 id="area-title"></h2>
-          <p id="area-description"></p>
+          <p class="section-label">LOTTE WORLD TOWER AREA</p>
+          <h2 id="location-title"></h2>
+          <p id="location-description"></p>
         </div>
-
-        <div class="area-layout">
-          <div id="area-tabs" class="area-tabs reveal" role="tablist"></div>
-
-          <article
-            id="area-panel"
-            class="area-panel reveal"
-            role="tabpanel"
-            aria-live="polite"
-          >
-            <div>
-              <p id="area-panel-label" class="panel-label"></p>
-              <h3 id="area-panel-title"></h3>
-              <p id="area-panel-description"></p>
+        <div class="location-grid">
+          <article class="location-main reveal">
+            <p class="small-label">LOCATION</p>
+            <h3 id="location-area"></h3>
+            <p id="location-note"></p>
+            <div class="map-actions">
+              <a id="naver-map" class="button button-primary" href="#" target="_blank" rel="noreferrer noopener">네이버지도에서 보기 <span aria-hidden="true">↗</span></a>
+              <a id="kakao-map" class="button button-secondary" href="#" target="_blank" rel="noreferrer noopener">카카오맵에서 보기 <span aria-hidden="true">↗</span></a>
             </div>
-
-            <ul id="area-panel-points" class="check-list"></ul>
           </article>
-        </div>
-
-        <div class="map-buttons reveal">
-          <a
-            id="naver-map"
-            class="button button-primary"
-            href="#"
-            target="_blank"
-            rel="noreferrer noopener"
-          >
-            네이버지도에서 잠실 보기
-            <span aria-hidden="true">↗</span>
-          </a>
-
-          <a
-            id="kakao-map"
-            class="button button-secondary"
-            href="#"
-            target="_blank"
-            rel="noreferrer noopener"
-          >
-            카카오맵에서 잠실 보기
-            <span aria-hidden="true">↗</span>
-          </a>
+          <div id="location-benefits" class="location-benefits"></div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 숙소 필터·목록 ==================== -->
-    <section id="rooms" class="section">
+    <section id="stay" class="section">
       <div class="container">
         <div class="section-heading reveal">
-          <p class="section-label">STAY COLLECTION</p>
-          <h2 id="rooms-title"></h2>
-          <p id="rooms-description"></p>
+          <p class="section-label">THE STAY</p>
+          <h2 id="stay-title"></h2>
+          <p id="stay-description"></p>
         </div>
-
-        <div class="room-toolbar reveal">
-          <div
-            id="room-filters"
-            class="filter-row"
-            role="group"
-            aria-label="숙소 이용 목적 필터"
-          ></div>
-
-          <p id="room-count" class="room-count" aria-live="polite"></p>
+        <div class="stay-layout">
+          <article class="stay-card reveal">
+            <h3>생활형 오피스텔 단기임대</h3>
+            <p id="stay-intro"></p>
+            <ul id="stay-points" class="check-list"></ul>
+          </article>
+          <div id="stay-facts" class="stay-facts"></div>
         </div>
-
-        <div id="room-grid" class="room-grid"></div>
       </div>
     </section>
 
-    <!-- ==================== 숙소 선택 도우미 ==================== -->
-    <section id="match" class="section section-soft">
-      <div class="container match-grid">
+    <section id="gallery" class="section section-soft">
+      <div class="container">
         <div class="section-heading reveal">
-          <p class="section-label">QUICK MATCH</p>
-          <h2>내 일정에 맞는 숙소 유형 찾기</h2>
-          <p>
-            세 가지 조건을 선택하면 가장 잘 맞는 잠실 숙소 유형을 바로 추천합니다.
-            실제 가능 일정과 가격은 문의 및 삼삼엠투에서 확인합니다.
-          </p>
+          <p class="section-label">SPACE</p>
+          <h2>숙소 공간을 미리 확인하세요</h2>
+          <p>대표 공간, 침실, 주방, 업무 공간 이미지를 원본 비율로 표시합니다.</p>
         </div>
-
-        <form id="match-form" class="match-card reveal">
-          <label>
-            이용 목적
-            <select id="match-purpose" name="purpose">
-              <option value="business">출장·업무</option>
-              <option value="moving">이사·인테리어 공백</option>
-              <option value="medical">병원·보호자 일정</option>
-              <option value="living">한 달 살기·여행</option>
-            </select>
-          </label>
-
-          <label>
-            예상 인원
-            <select id="match-guests" name="guests">
-              <option value="1">1명</option>
-              <option value="2">2명</option>
-            </select>
-          </label>
-
-          <label>
-            가장 중요한 조건
-            <select id="match-priority" name="priority">
-              <option value="transport">교통·업무 이동</option>
-              <option value="quiet">조용한 휴식</option>
-              <option value="life">생활 편의</option>
-              <option value="workspace">업무 공간</option>
-            </select>
-          </label>
-
-          <button class="button button-primary" type="submit">
-            추천 숙소 보기
-          </button>
-
-          <div id="match-result" class="match-result" hidden aria-live="polite">
-            <span class="result-label">추천</span>
-            <strong id="match-result-title"></strong>
-            <p id="match-result-description"></p>
-            <button
-              id="match-result-button"
-              class="text-button"
-              type="button"
-            >
-              이 조건으로 문자 문의 만들기 →
-            </button>
-          </div>
-        </form>
+        <div id="gallery-grid" class="gallery-grid"></div>
+        <p id="gallery-notice" class="gallery-notice reveal"></p>
       </div>
     </section>
 
-    <!-- ==================== 이용 목적 ==================== -->
     <section id="uses" class="section">
       <div class="container">
         <div class="section-heading reveal">
           <p class="section-label">FOR YOUR STAY</p>
-          <h2>잠실에서 단기 체류가 필요한 순간</h2>
-          <p>
-            호텔이 아니라 실제 생활이 필요한 사람을 기준으로 공간을 구성합니다.
-          </p>
+          <h2>롯데월드타워 근처에서 단기 체류가 필요할 때</h2>
+          <p>호텔보다 실제 생활에 가까운 공간이 필요한 이용자를 기준으로 안내합니다.</p>
         </div>
-
-        <div id="use-grid" class="use-grid"></div>
+        <div id="uses-grid" class="uses-grid"></div>
       </div>
     </section>
 
-    <!-- ==================== 문의 폼 ==================== -->
     <section id="inquiry" class="section section-soft">
       <div class="container inquiry-grid">
         <div class="inquiry-copy reveal">
           <p class="section-label">INQUIRY</p>
-          <h2>희망 조건을 남기면 문자 내용이 자동으로 만들어집니다</h2>
-          <p>
-            입실일·기간·인원·주차 여부를 입력하고 문자 버튼을 누르세요.
-            별도 서버에 저장하지 않고 휴대전화 문자 앱만 엽니다.
-          </p>
-
-          <div class="contact-box">
+          <h2>원하는 일정과 조건을 알려주세요</h2>
+          <p>입실일, 이용 기간, 인원, 주차 여부를 입력하면 문자 문의 내용이 자동으로 작성됩니다.</p>
+          <div class="contact-card">
             <span>문의 전화</span>
-            <a id="contact-phone" href="#"></a>
-            <p>통화가 어려울 때는 문자에 조건을 남겨 주세요.</p>
+            <a id="phone-link" href="#"></a>
+            <p>통화가 어려울 때는 문자로 조건을 남겨 주세요.</p>
           </div>
         </div>
 
         <form id="inquiry-form" class="inquiry-form reveal">
           <div class="field-grid">
-            <label>
-              희망 입실일
-              <input id="check-in" name="checkIn" type="date" required />
-            </label>
-
-            <label>
-              이용 기간
-              <select id="stay-length" name="length">
-                <option value="1주">1주</option>
-                <option value="2주">2주</option>
-                <option value="3주">3주</option>
-                <option value="1개월">1개월</option>
-                <option value="2개월 이상">2개월 이상</option>
+            <label>희망 입실일<input id="check-in" type="date" required /></label>
+            <label>이용 기간
+              <select id="stay-length">
+                <option>1주</option><option>2주</option><option>3주</option><option>1개월</option><option>2개월 이상</option>
               </select>
             </label>
-
-            <label>
-              이용 인원
-              <select id="guest-count" name="guests">
-                <option value="1명">1명</option>
-                <option value="2명">2명</option>
-              </select>
-            </label>
-
-            <label>
-              주차
-              <select id="parking" name="parking">
-                <option value="필요 없음">필요 없음</option>
-                <option value="필요함">필요함</option>
-              </select>
-            </label>
+            <label>이용 인원<select id="guest-count"><option>1명</option><option>2명</option></select></label>
+            <label>주차<select id="parking"><option>필요 없음</option><option>필요함</option></select></label>
           </div>
-
-          <label>
-            이용 목적 또는 필요한 조건
-            <textarea
-              id="inquiry-note"
-              name="note"
-              rows="4"
-              placeholder="예: 잠실역 이동이 편하고 책상이 있는 숙소를 찾습니다."
-            ></textarea>
+          <label>이용 목적 또는 필요한 조건
+            <textarea id="inquiry-note" rows="4" placeholder="예: 롯데월드타워 이동이 편하고 책상이 있는 숙소를 찾습니다."></textarea>
           </label>
-
           <div class="form-actions">
-            <button class="button button-primary" type="submit">
-              문자 문의 작성
-            </button>
-
-            <a id="call-button" class="button button-secondary" href="#">
-              전화하기
-            </a>
+            <button class="button button-primary" type="submit">문자 문의 작성</button>
+            <a id="call-button" class="button button-secondary" href="#">전화하기</a>
           </div>
-
-          <p class="privacy-note">
-            입력 내용은 홈페이지에 저장되지 않습니다.
-          </p>
+          <p class="fine-note">입력 내용은 홈페이지에 저장되지 않습니다.</p>
         </form>
       </div>
     </section>
 
-    <!-- ==================== FAQ ==================== -->
     <section id="faq" class="section">
-      <div class="container faq-layout">
+      <div class="container faq-grid">
         <div class="section-heading reveal">
           <p class="section-label">FAQ</p>
-          <h2>예약 전에 자주 확인하는 내용</h2>
-          <p>후기와 최종 계약 조건은 삼삼엠투에서 확인하도록 분리했습니다.</p>
+          <h2>예약 전에 확인할 내용</h2>
+          <p>후기와 실제 계약 조건은 삼삼엠투에서 확인하도록 분리했습니다.</p>
         </div>
-
         <div id="faq-list" class="faq-list"></div>
       </div>
     </section>
 
-    <!-- ==================== 마지막 CTA ==================== -->
-    <section class="section final-cta">
+    <section class="section final-section">
       <div class="container final-card reveal">
         <div>
-          <p class="section-label section-label-light">JAMSIL STAY</p>
-          <h2>잠실에서 필요한 기간만 편안하게 머무세요</h2>
-          <p>
-            홈페이지에서 숙소 유형을 비교하고, 전화·문자로 조건을 확인한 뒤
-            삼삼엠투에서 실제 사진·후기·계약 조건을 확인합니다.
-          </p>
+          <p class="section-label section-label-light">LOTTE TOWER STAY</p>
+          <h2>롯데월드타워 근처에서 필요한 기간만 머무세요</h2>
+          <p>홈페이지에서 숙소를 살펴보고 전화·문자로 문의한 뒤, 삼삼엠투에서 실제 사진·후기·계약 조건을 확인합니다.</p>
         </div>
-
         <div class="final-actions">
-          <a id="final-sms" class="button button-white" href="#">
-            문자 문의
-          </a>
-
-          <a
-            id="final-platform"
-            class="button button-outline-light"
-            href="#"
-            target="_blank"
-            rel="noreferrer noopener"
-          >
-            삼삼엠투 확인
-            <span aria-hidden="true">↗</span>
-          </a>
+          <a id="final-sms" class="button button-white" href="#">문자 문의</a>
+          <a id="final-platform" class="button button-outline" href="#" target="_blank" rel="noreferrer noopener">삼삼엠투 확인 <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ==================== 하단 ==================== -->
   <footer class="site-footer">
     <div class="container footer-main">
-      <div>
-        <p id="footer-brand" class="footer-brand"></p>
-        <p id="footer-subtitle" class="footer-subtitle"></p>
-      </div>
-
-      <nav aria-label="하단 메뉴">
-        <ul id="footer-nav" class="footer-nav"></ul>
-      </nav>
+      <div><p id="footer-brand" class="footer-brand"></p><p id="footer-subtitle" class="footer-subtitle"></p></div>
+      <nav aria-label="하단 메뉴"><ul id="footer-nav" class="footer-nav"></ul></nav>
     </div>
-
-    <div class="container footer-bottom">
-      <p id="footer-disclaimer"></p>
-      <p id="footer-copyright"></p>
-    </div>
+    <div class="container footer-bottom"><p id="footer-notice"></p><p id="footer-copyright"></p></div>
   </footer>
 
-  <!-- 모바일 고정 버튼 -->
   <div class="mobile-bar">
     <a id="mobile-call" href="#">전화</a>
     <a id="mobile-sms" href="#">문자</a>
-    <a
-      id="mobile-platform"
-      href="#"
-      target="_blank"
-      rel="noreferrer noopener"
-    >
-      삼삼엠투
-    </a>
+    <a id="mobile-platform" href="#" target="_blank" rel="noreferrer noopener">삼삼엠투</a>
   </div>
 
-  <!-- 숙소 상세 모달 -->
-  <dialog id="room-dialog" class="room-dialog" aria-label="숙소 상세 정보">
-    <button
-      id="dialog-close"
-      class="dialog-close"
-      type="button"
-      aria-label="닫기"
-    >
-      ×
-    </button>
-
-    <img id="dialog-image" src="" alt="" />
-    <div class="dialog-body">
-      <span id="dialog-status" class="status-pill"></span>
-      <h2 id="dialog-title"></h2>
-      <p id="dialog-area" class="dialog-area"></p>
-      <p id="dialog-description"></p>
-      <ul id="dialog-features" class="check-list"></ul>
-
-      <div class="dialog-actions">
-        <button id="dialog-inquiry" class="button button-primary" type="button">
-          이 숙소 문의
-        </button>
-
-        <a
-          id="dialog-platform"
-          class="button button-secondary"
-          href="#"
-          target="_blank"
-          rel="noreferrer noopener"
-        >
-          삼삼엠투 확인
-        </a>
-      </div>
-    </div>
+  <dialog id="lightbox" class="lightbox" aria-label="사진 크게 보기">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="닫기">×</button>
+    <figure><img id="lightbox-image" src="" alt="" /><figcaption id="lightbox-caption"></figcaption></figure>
   </dialog>
-
-  <noscript>
-    <div class="noscript">
-      이 홈페이지의 숙소 필터와 문의 작성 기능을 사용하려면 JavaScript가 필요합니다.
-    </div>
-  </noscript>
 </body>
 </html>
