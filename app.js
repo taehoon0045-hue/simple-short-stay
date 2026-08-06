@@ -1,71 +1,333 @@
 (() => {
   "use strict";
+
   const S = window.SITE;
-  const $ = (q) => document.querySelector(q);
-  const setText = (q, v) => { const el = $(q); if (el) el.textContent = v ?? ""; };
-  const phoneHref = `tel:${S.contact.phone.replace(/[^0-9+]/g, "")}`;
-  const smsHref = `sms:${S.contact.phone.replace(/[^0-9+]/g, "")}`;
+  const $ = (selector) => document.querySelector(selector);
 
+  const setText = (selector, value) => {
+    const element = $(selector);
+    if (element) element.textContent = value ?? "";
+  };
+
+  const setHref = (selector, value) => {
+    const element = $(selector);
+    if (element) element.href = value || "#";
+  };
+
+  /* 검색 노출 정보 적용 */
   document.title = S.seo.title;
-  const meta = document.querySelector('meta[name="description"]');
-  if (meta) meta.setAttribute("content", S.seo.description);
 
-  setText("#brand-name", S.brandName); setText("#brand-tagline", S.brandTagline);
-  setText("#hero-eyebrow", S.hero.eyebrow); setText("#hero-title", S.hero.title); setText("#hero-description", S.hero.description); setText("#contact-hours", S.contact.hours); setText("#hero-caption", S.hero.caption);
-  $("#hero-image").src = S.hero.image; $("#hero-image").alt = S.hero.imageAlt;
-  ["#hero-phone", "#mobile-phone"].forEach(q => $(q).href = phoneHref);
-  ["#hero-kakao", "#mobile-kakao"].forEach(q => $(q).href = S.contact.kakaoUrl);
+  const descriptionMeta = document.querySelector('meta[name="description"]');
+  if (descriptionMeta) {
+    descriptionMeta.setAttribute("content", S.seo.description);
+  }
 
-  $("#hero-badges").innerHTML = S.hero.badges.map(x => `<li><i data-lucide="check"></i>${x}</li>`).join("");
-  const nav = S.navItems.map(x => `<a href="#${x.id}">${x.label}</a>`).join("");
-  $("#desktop-nav").innerHTML = nav + `<a class="nav-phone" href="${phoneHref}"><i data-lucide="phone"></i>전화 문의</a>`;
-  $("#mobile-nav").innerHTML = nav;
-  $("#footer-nav").innerHTML = S.navItems.map(x => `<li><a href="#${x.id}">${x.label}</a></li>`).join("");
+  /* 구조화 데이터: 검색엔진이 사이트 성격을 이해하도록 돕습니다. */
+  const structuredData = document.createElement("script");
+  structuredData.type = "application/ld+json";
+  structuredData.textContent = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: S.brandName,
+    url: S.seo.siteUrl,
+    description: S.seo.description,
+    areaServed: "서울특별시 송파구 잠실"
+  });
+  document.head.appendChild(structuredData);
 
-  $("#highlights").innerHTML = S.highlights.map(x => `<li><i data-lucide="${x.icon}"></i><h3>${x.title}</h3><p>${x.description}</p></li>`).join("");
-  setText("#about-title", S.about.title); setText("#about-description", S.about.description); setText("#about-note", S.about.note);
-  $("#about-image").src = S.about.image; $("#about-image").alt = S.about.imageAlt;
-  $("#use-cases").innerHTML = S.about.useCases.map(x => `<li><h3>${x.title}</h3><p>${x.description}</p></li>`).join("");
+  /* 브랜드 */
+  setText("#brand-name", S.brandName);
+  setText("#brand-tagline", S.brandTagline);
 
-  setText("#gallery-title", S.gallery.title); setText("#gallery-description", S.gallery.description);
-  $("#gallery-main").src = S.gallery.main.src; $("#gallery-main").alt = S.gallery.main.alt;
-  $("#gallery-list").innerHTML = S.gallery.items.map((x,i) => `<li><button type="button" data-lightbox-index="${i}"><img src="${x.src}" alt="${x.alt}" loading="lazy" width="1448" height="1086"></button></li>`).join("");
+  /* 삼삼엠투 링크를 사용하는 모든 버튼 */
+  [
+    "#hero-33m2",
+    "#all-33m2",
+    "#cta-33m2",
+    "#mobile-33m2"
+  ].forEach((selector) => setHref(selector, S.platform.mainUrl));
 
-  setText("#amenities-title", S.amenitiesTitle); setText("#amenities-description", S.amenitiesDescription);
-  $("#amenities-list").innerHTML = S.amenities.map(x => `<li><span class="icon-box"><i data-lucide="${x.icon}"></i></span><strong>${x.label}</strong></li>`).join("");
-  setText("#rules-title", S.rulesTitle); setText("#rules-description", S.rulesDescription);
-  $("#rules-list").innerHTML = S.rules.map(x => `<div><dt>${x.label}</dt><dd>${x.value}</dd></div>`).join("");
+  setText("#platform-note", S.platform.note);
 
-  setText("#location-summary", S.location.summary); setText("#location-address", S.location.address); setText("#location-note", S.location.note);
-  $("#naver-map").href = S.location.mapLinks.naver; $("#kakao-map").href = S.location.mapLinks.kakao;
-  $("#transport-list").innerHTML = S.location.transport.map(x => `<li>${x}</li>`).join("");
-  $("#nearby-list").innerHTML = S.location.nearby.map(x => `<li>${x}</li>`).join("");
+  /* 메뉴 */
+  const navMarkup = S.navItems
+    .map((item) => `<a href="#${item.id}">${item.label}</a>`)
+    .join("");
 
+  $("#desktop-nav").innerHTML =
+    navMarkup +
+    `<a class="nav-platform" href="${S.platform.mainUrl}" target="_blank" rel="noreferrer noopener">
+      <i data-lucide="external-link"></i>
+      삼삼엠투
+    </a>`;
+
+  $("#mobile-nav").innerHTML =
+    navMarkup +
+    `<a href="${S.platform.mainUrl}" target="_blank" rel="noreferrer noopener">삼삼엠투에서 보기</a>`;
+
+  $("#footer-nav").innerHTML = S.navItems
+    .map((item) => `<li><a href="#${item.id}">${item.label}</a></li>`)
+    .join("");
+
+  /* 첫 화면 */
+  setText("#hero-eyebrow", S.hero.eyebrow);
+  setText("#hero-title", S.hero.title);
+  setText("#hero-description", S.hero.description);
+  setText("#hero-caption", S.hero.caption);
+
+  $("#hero-image").src = S.hero.image;
+  $("#hero-image").alt = S.hero.imageAlt;
+
+  $("#hero-badges").innerHTML = S.hero.badges
+    .map(
+      (badge) =>
+        `<li><i data-lucide="check"></i><span>${badge}</span></li>`
+    )
+    .join("");
+
+  /* 장점 */
+  $("#highlights").innerHTML = S.highlights
+    .map(
+      (item) => `
+        <li>
+          <i data-lucide="${item.icon}"></i>
+          <h3>${item.title}</h3>
+          <p>${item.description}</p>
+        </li>
+      `
+    )
+    .join("");
+
+  /* 숙소 카드 */
+  setText("#rooms-title", S.roomsTitle);
+  setText("#rooms-description", S.roomsDescription);
+
+  $("#rooms-grid").innerHTML = S.rooms
+    .map((room) => {
+      const isOpen = room.status === "운영중" && room.url;
+      const statusClass = isOpen ? "" : "preparing";
+      const action = isOpen
+        ? `<a class="button button-primary" href="${room.url}" target="_blank" rel="noreferrer noopener">
+             삼삼엠투에서 상세 보기
+             <i data-lucide="arrow-up-right"></i>
+           </a>`
+        : `<span class="button button-disabled" aria-disabled="true">준비 중인 숙소</span>`;
+
+      return `
+        <article class="room-card">
+          <div class="room-photo">
+            <img
+              src="${room.image}"
+              alt="${room.imageAlt}"
+              loading="lazy"
+              width="1448"
+              height="1086"
+            />
+          </div>
+
+          <div class="room-body">
+            <div class="room-topline">
+              <h3>${room.name}</h3>
+              <span class="room-status ${statusClass}">${room.status}</span>
+            </div>
+
+            <p class="room-area">${room.area}</p>
+            <p class="room-summary">${room.summary}</p>
+
+            <div class="room-tags">
+              ${room.tags.map((tag) => `<span>${tag}</span>`).join("")}
+            </div>
+
+            <div class="room-action">${action}</div>
+          </div>
+        </article>
+      `;
+    })
+    .join("");
+
+  /* 위치 */
+  setText("#location-title", S.location.title);
+  setText("#location-summary", S.location.summary);
+  setText("#location-area", S.location.area);
+  setText("#location-note", S.location.note);
+
+  setHref("#naver-map", S.location.mapLinks.naver);
+  setHref("#kakao-map", S.location.mapLinks.kakao);
+
+  $("#transport-list").innerHTML = S.location.transport
+    .map((item) => `<li>${item}</li>`)
+    .join("");
+
+  $("#nearby-list").innerHTML = S.location.nearby
+    .map((item) => `<li>${item}</li>`)
+    .join("");
+
+  /* 사진 갤러리 */
+  setText("#gallery-title", S.gallery.title);
+  setText("#gallery-description", S.gallery.description);
+  setText("#gallery-disclaimer", S.gallery.disclaimer);
+
+  $("#gallery-main").src = S.gallery.main.src;
+  $("#gallery-main").alt = S.gallery.main.alt;
+
+  $("#gallery-list").innerHTML = S.gallery.items
+    .map(
+      (item, index) => `
+        <li>
+          <button
+            type="button"
+            data-lightbox-index="${index}"
+            aria-label="${item.alt} 크게 보기"
+          >
+            <img
+              src="${item.src}"
+              alt="${item.alt}"
+              loading="lazy"
+              width="1448"
+              height="1086"
+            />
+          </button>
+        </li>
+      `
+    )
+    .join("");
+
+  /* 이용 순서 */
+  setText("#process-title", S.processTitle);
+  setText("#process-description", S.processDescription);
+
+  $("#process-list").innerHTML = S.process
+    .map(
+      (item) => `
+        <li>
+          <span class="process-icon">
+            <i data-lucide="${item.icon}"></i>
+          </span>
+          <h3>${item.title}</h3>
+          <p>${item.description}</p>
+        </li>
+      `
+    )
+    .join("");
+
+  /* 편의시설 */
+  setText("#amenities-title", S.amenitiesTitle);
+  setText("#amenities-description", S.amenitiesDescription);
+
+  $("#amenities-list").innerHTML = S.amenities
+    .map(
+      (item) => `
+        <li>
+          <span class="icon-box"><i data-lucide="${item.icon}"></i></span>
+          <strong>${item.label}</strong>
+        </li>
+      `
+    )
+    .join("");
+
+  /* FAQ */
   setText("#faq-description", S.faqDescription);
-  $("#faq-list").innerHTML = S.faq.map(x => `<details class="faq-item"><summary><span class="faq-question"><span>${x.question}</span><span class="faq-plus">+</span></span></summary><p>${x.answer}</p></details>`).join("");
-  setText("#contact-description", S.contactDescription);
-  const contacts = [
-    {label:"전화 문의",sub:S.contact.phone,href:phoneHref,icon:"phone"},
-    {label:"문자 문의",sub:"24시간 접수",href:smsHref,icon:"message-square"},
-    {label:"카카오톡 문의",sub:"빠른 상담",href:S.contact.kakaoUrl,icon:"message-circle",external:true},
-    {label:"이메일 문의",sub:S.contact.email,href:`mailto:${S.contact.email}`,icon:"mail"}
-  ];
-  $("#contact-list").innerHTML = contacts.map(x => `<li><a href="${x.href}" ${x.external?'target="_blank" rel="noreferrer noopener"':''}><span class="contact-icon"><i data-lucide="${x.icon}"></i></span><span><strong>${x.label}</strong><span class="contact-sub">${x.sub}</span></span></a></li>`).join("");
 
-  setText("#footer-brand", S.brandName); setText("#footer-tagline", S.brandTagline); setText("#footer-phone", S.contact.phone); setText("#footer-email", S.contact.email); setText("#footer-notice", S.footer.notice); setText("#footer-copyright", S.footer.copyright);
-  $("#footer-phone").href = phoneHref; $("#footer-email").href = `mailto:${S.contact.email}`;
+  $("#faq-list").innerHTML = S.faq
+    .map(
+      (item) => `
+        <details class="faq-item">
+          <summary>
+            <span class="faq-question">
+              <span>${item.question}</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </span>
+          </summary>
+          <p>${item.answer}</p>
+        </details>
+      `
+    )
+    .join("");
 
-  const menuButton=$("#menu-button"), mobileNav=$("#mobile-nav");
-  menuButton.addEventListener("click",()=>{const open=mobileNav.hasAttribute("hidden");mobileNav.toggleAttribute("hidden");menuButton.setAttribute("aria-expanded",String(open));menuButton.innerHTML=`<i data-lucide="${open?"x":"menu"}"></i>`;document.body.classList.toggle("menu-open",open);window.lucide?.createIcons();});
-  mobileNav.addEventListener("click",e=>{if(!e.target.closest("a"))return;mobileNav.setAttribute("hidden","");menuButton.setAttribute("aria-expanded","false");menuButton.innerHTML='<i data-lucide="menu"></i>';document.body.classList.remove("menu-open");window.lucide?.createIcons();});
+  /* 최종 CTA */
+  setText("#cta-title", S.cta.title);
+  setText("#cta-description", S.cta.description);
 
-  const lightbox=$("#photo-lightbox"), lightboxImg=$("#lightbox-image"), lightboxCaption=$("#lightbox-caption");
-  function openLightbox(item){lightboxImg.src=item.src;lightboxImg.alt=item.alt;lightboxCaption.textContent=item.alt;lightbox.showModal();}
-  $("#gallery-main-button").addEventListener("click",()=>openLightbox(S.gallery.main));
-  $("#gallery-list").addEventListener("click",e=>{const btn=e.target.closest("button[data-lightbox-index]");if(!btn)return;openLightbox(S.gallery.items[Number(btn.dataset.lightboxIndex)]);});
-  $("#lightbox-close").addEventListener("click",()=>lightbox.close());
-  lightbox.addEventListener("click",e=>{if(e.target===lightbox)lightbox.close();});
+  /* 하단 */
+  setText("#footer-brand", S.brandName);
+  setText("#footer-tagline", S.brandTagline);
+  setText("#footer-notice", S.footer.notice);
+  setText("#footer-affiliation", S.platform.affiliation);
+  setText("#footer-copyright", S.footer.copyright);
 
-  document.querySelectorAll("img").forEach(img=>img.addEventListener("error",()=>{img.src="./images/hero.webp";},{once:true}));
-  window.lucide?.createIcons({"stroke-width":1.8});
+  /* 모바일 메뉴 */
+  const menuButton = $("#menu-button");
+  const mobileNav = $("#mobile-nav");
+
+  menuButton.addEventListener("click", () => {
+    const willOpen = mobileNav.hasAttribute("hidden");
+
+    mobileNav.toggleAttribute("hidden");
+    menuButton.setAttribute("aria-expanded", String(willOpen));
+    menuButton.setAttribute(
+      "aria-label",
+      willOpen ? "메뉴 닫기" : "메뉴 열기"
+    );
+    menuButton.innerHTML = `<i data-lucide="${willOpen ? "x" : "menu"}"></i>`;
+    document.body.classList.toggle("menu-open", willOpen);
+
+    window.lucide?.createIcons();
+  });
+
+  mobileNav.addEventListener("click", (event) => {
+    if (!event.target.closest("a")) return;
+
+    mobileNav.setAttribute("hidden", "");
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-label", "메뉴 열기");
+    menuButton.innerHTML = '<i data-lucide="menu"></i>';
+    document.body.classList.remove("menu-open");
+
+    window.lucide?.createIcons();
+  });
+
+  /* 사진 확대 */
+  const lightbox = $("#photo-lightbox");
+  const lightboxImage = $("#lightbox-image");
+  const lightboxCaption = $("#lightbox-caption");
+
+  const openLightbox = (item) => {
+    lightboxImage.src = item.src;
+    lightboxImage.alt = item.alt;
+    lightboxCaption.textContent = item.alt;
+    lightbox.showModal();
+  };
+
+  $("#gallery-main-button").addEventListener("click", () => {
+    openLightbox(S.gallery.main);
+  });
+
+  $("#gallery-list").addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-lightbox-index]");
+    if (!button) return;
+
+    const index = Number(button.dataset.lightboxIndex);
+    openLightbox(S.gallery.items[index]);
+  });
+
+  $("#lightbox-close").addEventListener("click", () => lightbox.close());
+
+  lightbox.addEventListener("click", (event) => {
+    if (event.target === lightbox) lightbox.close();
+  });
+
+  /* 이미지 오류가 나면 대표 이미지로 대체해 빈칸을 막습니다. */
+  document.querySelectorAll("img").forEach((image) => {
+    image.addEventListener(
+      "error",
+      () => {
+        if (!image.src.endsWith("/images/hero.webp")) {
+          image.src = "./images/hero.webp";
+        }
+      },
+      { once: true }
+    );
+  });
+
+  window.lucide?.createIcons({ "stroke-width": 1.8 });
 })();
